@@ -17,8 +17,14 @@ const Footer = () => (
             alinaqi<span className="text-accent">.dev</span>
           </Link>
           <p className="text-ink-faint mt-3 font-mono text-xs">
-            Software Engineer — building robust platforms &amp; seamless digital experiences.
+            Software &amp; AI Engineer — LLM apps, RAG pipelines, web &amp; mobile platforms.
           </p>
+          <a
+            href="mailto:alinaqi2000@gmail.com"
+            className="text-ink-mute mt-2 inline-block font-mono text-xs no-underline transition-colors hover:text-accent"
+          >
+            alinaqi2000@gmail.com
+          </a>
         </div>
 
         <nav className="flex flex-wrap gap-6" aria-label="Footer">
@@ -31,6 +37,12 @@ const Footer = () => (
               {item.name}
             </Link>
           ))}
+          <Link
+            href="/ai-engineering"
+            className="text-ink-mute font-mono text-xs uppercase tracking-widest no-underline transition-colors hover:text-white"
+          >
+            AI Engineering
+          </Link>
         </nav>
 
         <div className="flex items-center gap-5">

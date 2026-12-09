@@ -1,8 +1,8 @@
 ---
 layout: About
 seo:
-  title: About Me
-  description: Explore the background, passion, and expertise of Ali Naqi Al-Musawi, a dedicated Software Engineer.
+  title: About Me — Software & AI Engineer
+  description: Ali Naqi Al-Musawi — software engineer with 8+ years building web and mobile platforms, now focused on AI-powered products, RAG systems and LLM applications.
 ---
 
 ---personal_info
@@ -16,11 +16,11 @@ images:
 
 ##### <span>01.</span> About me
 
-I am a highly motivated and results-oriented software developer with a strong work ethic. I am always looking for new challenges and opportunities to learn and grow. I am confident that I can make a significant contribution to your team.
+I've been writing software professionally for eight years — mostly web platforms and mobile apps, the kind of work where you own everything from the database schema to the pixel. A few years back I started building on top of LLMs, and it stuck. These days a lot of my work is AI engineering: RAG pipelines, vector search, agents, the tooling around them. I wrote about how I approach it on my [AI engineering](/ai-engineering) page if you're curious.
 
 ##### <span>02.</span> Availability
 
-I am available for full-time or contract work. Please contact me if you are interested in discussing my qualifications in more detail.
+I'm available for full-time roles and contract work. Email is the fastest way to reach me — [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). I read everything myself and reply quickly.
 
 ---cta
 
@@ -38,9 +38,9 @@ Let's super-charge your business today!
 title: I'm Specialized in
 list:
 
-- Modern Frameworks
-- Frontend Design
-- Backend Dev
+- AI & LLM Applications
+- RAG Pipelines
+- Full-Stack Development
 
 ---
 
@@ -219,6 +219,45 @@ list:
   level: 3
   icon:
     src: /icons/microsoftazure.svg
+
+---
+
+---skills[4]
+title: AI & Data
+list:
+
+- title: OpenAI API
+  level: 4
+  icon:
+    src: /icons/openai.svg
+- title: Anthropic API
+  level: 4
+  icon:
+    src: /icons/anthropic.svg
+- title: LangChain
+  level: 4
+  icon:
+    src: /icons/langchain.svg
+- title: pgvector
+  level: 4
+  icon:
+    src: /icons/postgresql.svg
+- title: Pinecone
+  level: 3
+  icon:
+    src: /icons/pinecone.svg
+- title: Qdrant
+  level: 3
+  icon:
+    src: /icons/qdrant.svg
+- title: FastAPI
+  level: 4
+  icon:
+    src: /icons/fastapi.svg
+- title: Hugging Face
+  level: 3
+  icon:
+    src: /icons/huggingface.svg
 
 ---
 

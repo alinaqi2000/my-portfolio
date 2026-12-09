@@ -1,0 +1,47 @@
+# Ali Naqi Al-Musawi — Software & AI Engineer
+
+> Personal portfolio of Ali Naqi Al-Musawi, a software engineer with 8+ years of
+> experience building web and mobile platforms, now focused on AI engineering:
+> retrieval-augmented generation (RAG), vector databases, LLM-powered product
+> features and agents. Available for full-time roles and contract work,
+> especially with early-stage startups building AI products.
+
+Primary contact: alinaqi2000@gmail.com (preferred — read personally, fast replies)
+Location: Pakistan (remote-friendly)
+GitHub: https://github.com/alinaqi2000
+LinkedIn: https://www.linkedin.com/in/ali-naqi-al-musawi/
+
+## Expertise
+
+- AI engineering: RAG pipelines, vector search (pgvector, Pinecone, Qdrant),
+  embeddings, hybrid search, re-ranking, LLM evals, agents, structured output,
+  model routing, streaming UX
+- Back-end: PHP (Laravel), Python (FastAPI, Django), Node.js, PostgreSQL, MySQL,
+  Redis, MongoDB
+- Front-end: React, Next.js, Angular, Vue, TypeScript, Tailwind CSS
+- Mobile: Flutter, React Native, Ionic
+- Infrastructure: Docker, AWS, GCP, Azure, Nginx, CI/CD
+
+## Key Pages
+
+- [Home](https://alinaqi.dev/): Overview, services, tech stack, featured projects
+- [AI Engineering](https://alinaqi.dev/ai-engineering): How Ali builds AI-powered
+  products for startups — RAG, vector search, LLM features, working style
+- [RAG Pipelines](https://alinaqi.dev/ai-engineering/rag-pipelines): Deep dive on
+  production retrieval-augmented generation — chunking, hybrid search, re-ranking,
+  citations, evals
+- [Vector Databases](https://alinaqi.dev/ai-engineering/vector-databases): pgvector
+  vs Pinecone vs Qdrant — pragmatic guidance on picking a vector store
+- [LLM Applications](https://alinaqi.dev/ai-engineering/llm-applications): Patterns
+  for shipping LLM features users keep — structured output, agents, streaming UX
+- [Projects](https://alinaqi.dev/projects): Open-source and client work
+- [About](https://alinaqi.dev/about): Background, employment history, skills
+- [Contact](https://alinaqi.dev/contact): Hire Ali — email alinaqi2000@gmail.com
+
+## Hiring Notes
+
+Ali is available for full-time positions and contract work, with particular
+interest in founding teams and early-stage startups building AI products. He
+works end-to-end: backend pipelines, model integration, eval harnesses, and the
+front-end experience. The fastest way to reach him is email:
+alinaqi2000@gmail.com

@@ -1,8 +1,8 @@
 ---
 layout: Home
 seo:
-  title: Software Engineer
-  description: Software Developer with a passion for building innovative and user-friendly applications.
+  title: AI & Full-Stack Software Engineer
+  description: Ali Naqi Al-Musawi — software engineer building AI-powered products. RAG pipelines, vector search, LLM features, plus the web and mobile platforms underneath them.
 ---
 
 ---main
@@ -17,11 +17,11 @@ images:
 
 # <Typewriter className="hero-name">Ali Naqi Al-Musawi</Typewriter>
 
-# _Software Engineer_
+# _Software & AI Engineer_
 
 <Sep size={12} />
 
-<p className="text-[16px]"> Bringing ideas to life through code! I thrive on turning complex challenges into elegant, user-friendly solutions, building robust platforms that deliver seamless digital experiences. Focused on impact and innovation, I create intuitive applications that make a difference. Let's build something amazing together! 🚀 </p>
+<p className="text-[16px]"> I build software for a living — eight years of web platforms, mobile apps, and the backends that keep them alive. These days most of my work goes into AI-powered products: RAG pipelines, vector search, LLM features that actually survive contact with real users. If you're building something in that space, I'd love to hear about it. </p>
 
 ---achievements
 
@@ -83,13 +83,13 @@ icon:
 <small>Visual identities that make brands shine — logos, marketing materials and complete design systems.</small>
 
 ---services[4]
-title: Digital Marketing
+title: AI Engineering
 icon:
-  src: /icons/socialblade.svg
+  src: /icons/prisma.svg
 
 ---
 
-<small>Connecting you with your target audience through SEO, social media and paid advertising.</small>
+<small>LLM-powered features done properly — RAG pipelines, vector search, agents and structured output, measured and built to survive production.</small>
 
 ---projects
 collection:
@@ -245,14 +245,53 @@ groups:
     icon:
       src: /icons/cpanel.svg
 
+- title: AI & Data
+  skills:
+  - title: OpenAI API
+    level: 4
+    icon:
+      src: /icons/openai.svg
+  - title: LangChain
+    level: 4
+    icon:
+      src: /icons/langchain.svg
+  - title: pgvector
+    level: 4
+    icon:
+      src: /icons/postgresql.svg
+  - title: Pinecone
+    level: 3
+    icon:
+      src: /icons/pinecone.svg
+  - title: FastAPI
+    level: 4
+    icon:
+      src: /icons/fastapi.svg
+  - title: Hugging Face
+    level: 3
+    icon:
+      src: /icons/huggingface.svg
+  - title: Anthropic API
+    level: 4
+    icon:
+      src: /icons/anthropic.svg
+  - title: RAGAS / Evals
+    level: 3
+    icon:
+      src: /icons/python.svg
+
 ---
 
 ---contact
 
 ## Let's build something _amazing_ together.
 
-Have a project in mind — or a role to fill? I'm available for full-time positions and contract work.
+Have a project in mind — or a role to fill? I'm available for full-time positions and contract work. Fastest way to reach me is email: [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com) — I read everything personally and usually reply within a day.
 
-<Button href="/contact" size="lg" variant="accent" className="mt-4">
-  Start a conversation
+<Button href="mailto:alinaqi2000@gmail.com" size="lg" variant="accent" className="mt-4">
+  Email me
+</Button>
+
+<Button href="/contact" size="lg" variant="ghost" className="mt-4">
+  Or use the form
 </Button>

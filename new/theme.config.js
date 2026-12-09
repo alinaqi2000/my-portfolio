@@ -110,16 +110,16 @@ export const mdxConfig = {
 export const siteMetaData = {
   siteUrl: SITE_URL,
   authorName: 'Ali Naqi Al-Musawi',
-  siteName: 'Ali Naqi',
-  defaultTitle: 'Ali Naqi — Software Engineer',
-  titleTemplate: 'Ali Naqi | %s',
+  siteName: 'Ali Naqi Al-Musawi',
+  defaultTitle: 'Ali Naqi Al-Musawi — Software & AI Engineer',
+  titleTemplate: 'Ali Naqi Al-Musawi | %s',
   description:
-    "Empower your digital journey with a skilled Software Developer. Expert in Laravel, Angular, ReactJS, and more. Elevate your web and mobile experience. Unleash innovation for impactful results. Let's build success together!",
+    'Software engineer with 8+ years building web and mobile platforms, focused on AI engineering — RAG pipelines, vector databases, and LLM-powered applications. Available for full-time roles and contract work with startups.',
   email: 'alinaqi2000@gmail.com',
   locale: 'en_US',
   twitter: {
     handle: '@AliNaqi2000',
-    site: '@site',
+    site: '@AliNaqi2000',
     cardType: 'summary_large_image',
   },
 }
