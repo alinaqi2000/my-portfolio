@@ -57,4 +57,4 @@ Error rates are easy. The question that matters is whether users are getting val
 
 I build this layer end to end: the API design, the prompt and pipeline work, the streaming front-end, the eval harness, the cost dashboard. Usually in Python/FastAPI or Node on the backend, React up front, and whatever model provider fits the job — OpenAI, Anthropic, or an open model through something like LiteLLM when self-hosting makes sense.
 
-If you've got an AI feature in mind — or one in production that's misbehaving — email me at [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). Also see: [how I build RAG pipelines](/ai-engineering/rag-pipelines), [vector database notes](/ai-engineering/vector-databases), and [my AI engineering overview](/ai-engineering).
+If you've got an AI feature in mind — or one in production that's misbehaving — email me at [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). Also see: [how I build RAG pipelines](/ai-engineering/rag-pipelines), [vector database notes](/ai-engineering/vector-databases), [AI coding agents in production](/ai-engineering/ai-agents-in-production), and [my AI engineering overview](/ai-engineering).

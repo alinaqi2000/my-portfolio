@@ -1,22 +1,22 @@
 ---
 layout: Post
 title: AI Engineering — Building Products on Top of LLMs
-description: I help startups ship AI-powered products — RAG pipelines, vector search, LLM features and agents — with the same pragmatism I've applied to web and mobile development for 8+ years.
+description: I help startups ship AI-powered products — RAG pipelines, vector search, LLM features and agents — with the same pragmatism I've applied to web and mobile development for 8+ years. Open to founding AI engineer roles.
 date: '2025-11-01'
 tags:
   - AI
   - LLM
   - RAG
 seo:
-  title: AI Engineer for Startups — RAG, Vector Databases & LLM Applications
-  description: Ali Naqi Al-Musawi — full-stack engineer building AI-powered products. RAG pipelines, vector databases (pgvector, Pinecone, Qdrant), LLM features and agents for early-stage companies.
+  title: Founding AI Engineer for Startups — RAG, Vector Databases & LLM Applications
+  description: Ali Naqi Al-Musawi — AI engineer available for founding engineer roles. RAG pipelines, vector databases, LLM features, agentic workflows. Production-grade experience across web, mobile and AI platforms.
 attributes:
   - label: Focus
     value: Applied AI / LLMs
   - label: Stack
     value: Python, FastAPI, Node, Laravel
   - label: Engagement
-    value: Full-time or contract
+    value: Founding roles, full-time, contract
   - label: Contact
     value: alinaqi2000@gmail.com
 ---
@@ -32,6 +32,16 @@ If you're a founder trying to figure out where AI fits in your product — or yo
 **Vector search and databases.** Sometimes you don't need the LLM at all — you just need search that understands meaning. Picking the right vector store matters more than people think, and pgvector gets you further than most vendors want you to believe. [My notes on vector databases](/ai-engineering/vector-databases) go into the trade-offs.
 
 **LLM-powered product features.** Structured extraction, classification, drafting, summarization, agents that use your tools. The unglamorous version of "AI" that users actually love. [How I approach LLM application development](/ai-engineering/llm-applications) covers patterns I keep reusing.
+
+## Agentic development — how I ship
+
+Something else worth knowing: I work with AI coding agents every day — Claude Code, Cursor, Codex, Devin — and I run them against production-grade platforms, not toy projects. That means I ship at a pace that used to take a small team, while applying the same review bar and deployment discipline as always. It's a genuine multiplier for an early-stage company, where one engineer with good agent workflows can cover what three used to. I wrote up [what actually works with AI coding agents in production](/ai-engineering/ai-agents-in-production) — including where they fail and why production experience is the difference.
+
+## Looking for a founding AI engineer?
+
+I'm especially interested in founding engineer roles — the person who builds the first version of everything. That's honestly the shape of work I do best: zero-to-one product building where you own the whole stack, make the architecture calls, and live with them. I've been the first or early engineer on multiple products and platforms over the years, and I know what the job actually involves — it's less greenfield coding than people think, and more keeping the wheels on while the road is still being paved.
+
+If that's the hole on your team, skip the rest of this page and just email me: [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com).
 
 ## How I work with early-stage teams
 

@@ -21,7 +21,7 @@ images:
 
 <Sep size={12} />
 
-<p className="text-[16px]"> I build software for a living — eight years of web platforms, mobile apps, and the backends that keep them alive. These days most of my work goes into AI-powered products: RAG pipelines, vector search, LLM features that actually survive contact with real users. If you're building something in that space, I'd love to hear about it. </p>
+<p className="text-[16px]"> I build software for a living — eight years of web platforms, mobile apps, and the backends that keep them alive. These days most of my work goes into AI-powered products: RAG pipelines, vector search, LLM features that actually survive contact with real users. I work daily with AI coding agents — Claude Code, Cursor, Codex, Devin — against production-grade systems. Currently open to founding AI engineer roles and selective contract work. </p>
 
 ---achievements
 

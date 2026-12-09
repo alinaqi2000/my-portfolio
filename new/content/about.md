@@ -16,11 +16,11 @@ images:
 
 ##### <span>01.</span> About me
 
-I've been writing software professionally for eight years — mostly web platforms and mobile apps, the kind of work where you own everything from the database schema to the pixel. A few years back I started building on top of LLMs, and it stuck. These days a lot of my work is AI engineering: RAG pipelines, vector search, agents, the tooling around them. I wrote about how I approach it on my [AI engineering](/ai-engineering) page if you're curious.
+I've been writing software professionally for eight years — mostly web platforms and mobile apps, the kind of work where you own everything from the database schema to the pixel. A few years back I started building on top of LLMs, and it stuck. These days a lot of my work is AI engineering: RAG pipelines, vector search, agents, the tooling around them. I also work daily with AI coding agents — Claude Code, Cursor, Codex, Devin — and run them against production-grade platforms, which changed how fast I can ship more than anything else in my career. I wrote about how I approach all of this on my [AI engineering](/ai-engineering) page if you're curious.
 
 ##### <span>02.</span> Availability
 
-I'm available for full-time roles and contract work. Email is the fastest way to reach me — [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). I read everything myself and reply quickly.
+I'm available for full-time roles and contract work — with particular interest in founding AI engineer positions at early-stage startups. Email is the fastest way to reach me — [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). I read everything myself and reply quickly.
 
 ---cta
 
