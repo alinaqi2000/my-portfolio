@@ -21,7 +21,8 @@ images:
 
 <Sep size={12} />
 
-<p className="text-[16px]"> I build software for a living — eight years of web platforms, mobile apps, and the backends that keep them alive. These days most of my work goes into AI-powered products: RAG pipelines, vector search, LLM features that actually survive contact with real users. I work daily with AI coding agents — Claude Code, Cursor, Codex, Devin — against production-grade systems. Currently open to founding AI engineer roles and selective contract work. </p>
+<p className="text-[16px]"> I build products, solve hard problems, and turn ideas into working software. With 8+ years across web, mobile, backend, and AI, I enjoy turning ambitious ideas into products that make a difference. <br/>
+Always open to good ideas, great people, and building something meaningful together. </p>
 
 ---achievements
 
@@ -29,7 +30,7 @@ images:
   text: Years of experience
 - number: 100+
   text: Projects Completed
-- number: 6
+- number: 10+
   text: OpenSource Projects
 
 ---
@@ -38,7 +39,7 @@ images:
 
 ---
 
-<Button download="Ali_Resume_2025" target="_blank" href="/cv/Ali_Resume_2025.pdf" variant="accent" size="lg">
+<Button download="Ali_Resume_2026" target="_blank" href="/cv/Ali_Resume_2026.pdf" variant="accent" size="lg">
   Download Resume
 </Button>
 

@@ -1,64 +1,56 @@
 ---
 layout: Post
-title: How I Build RAG Pipelines That Hold Up in Production
-description: A practical walkthrough of retrieval-augmented generation — chunking, embeddings, hybrid search, re-ranking, citation and evaluation — from an engineer who ships them for a living.
-date: '2025-11-02'
+title: "RAG Pipelines That Hold Up in Production"
+description: "Anyone can demo RAG in a weekend. Making it accurate and trustworthy for real users is the real work. Here is how I approach it."
+date: '2026-12-09'
 tags:
   - RAG
-  - AI
+  - AI Engineering
   - Embeddings
 seo:
-  title: RAG Pipeline Development — Retrieval-Augmented Generation for Production Apps
-  description: How I design and build retrieval-augmented generation systems — chunking strategy, embedding models, hybrid search, re-ranking, citations and evals — that survive real users.
+  title: "Building RAG Pipelines for Production"
+  description: "How I build retrieval-augmented generation (RAG) systems that stay accurate with real users: smart chunking, hybrid search, re-ranking, citations and evals."
 attributes:
   - label: Topic
-    value: RAG Architecture
+    value: Retrieval-augmented generation
   - label: Stack
-    value: pgvector, OpenAI, FastAPI
+    value: Python, Postgres, pgvector
   - label: Reading Time
-    value: ~8 minutes
+    value: ~2 minutes
   - label: Contact
     value: alinaqi2000@gmail.com
 ---
 
-RAG is one of those things that takes a weekend to demo and months to get right. The demo version — embed some documents, stuff the top-k chunks into a prompt — works great until real users show up with real questions. Then you find out your chunking split every table in half, the retriever returns the same FAQ for everything, and the model confidently cites a paragraph that doesn't say what it claims.
+A RAG demo takes a weekend. A RAG system people trust takes a lot more care. The demo breaks the first time someone asks a question you didn't plan for, and real users ask those all day.
 
-This is how I build them now, after getting burned enough times to have opinions.
+Here's what I focus on when building retrieval-augmented generation for production.
 
-## Chunking is 80% of the outcome
+## Good chunks, good answers
 
-People obsess over embedding models and vector databases, but in my experience the chunking strategy decides whether the pipeline works at all. A few rules I actually follow:
+Retrieval can only find what the index holds. I split documents along their natural structure, like headings and sections, so every chunk makes sense on its own. Adding the document and section title to each chunk is a small step that makes a big difference.
 
-- **Respect structure.** Split on headings, sections, and natural document boundaries first. Fixed-size chunking is a fallback, not a default. A 512-token chunk that cuts a sentence in half is worse than an 800-token chunk that ends at a paragraph.
-- **Small enough to be specific, big enough to make sense.** Somewhere in the 300–600 token range works for most prose. But a chunk also needs enough context to stand alone — I prepend the document title and section heading to each chunk before embedding. It's a cheap trick and it noticeably improves retrieval.
-- **Overlap is overrated.** Everyone defaults to 10–20% overlap. It helps at the margins, but if you need heavy overlap for the pipeline to work, your chunks are too small to begin with.
+## Hybrid search beats pure vectors
 
-## Hybrid search beats pure vector search
+Embeddings are great with meaning and weak with exact matches like product names, error codes and IDs. Users search for both. Combining vector search with keyword search catches what either one would miss alone.
 
-Embeddings are great at semantic similarity and terrible at exact-match things: product SKUs, error codes, proper nouns, version numbers. Users search for all of those. So I almost always end up with hybrid retrieval — dense vectors plus good old BM25/keyword search, merged with reciprocal rank fusion. Postgres makes this easy: pgvector for the dense side, a tsvector column for the keyword side, one query. No extra infrastructure.
+## Re-rank before you generate
 
-## Re-ranking is the cheapest quality win
+Pull a wide set of candidates, then re-rank down to the few that really answer the question. It's one of the simplest upgrades a RAG pipeline can get, and users notice it right away.
 
-Retrieve wide (top 30–50), then re-rank down to the 5–8 chunks that actually go in the prompt. A cross-encoder or Cohere's rerank endpoint costs a fraction of a cent per query and routinely doubles the quality of what the model sees. Nothing else you can add to a naive pipeline pays off this well — not switching embedding models, not a fancier vector database.
+## Every answer shows its sources
 
-## Citations or it didn't happen
+If people can't check an answer, they stop trusting the feature after the first mistake. Every answer points to the exact passage it came from, so users can verify it in a click.
 
-If the user can't verify the answer, they'll stop trusting the feature after the first mistake. Every answer gets source references: which document, which section, ideally a link that scrolls to the passage. I structure the prompt so the model has to quote the chunk it's relying on — it keeps hallucination down and makes the citations real instead of decorative.
+## Measure first, tune second
 
-## Evals before prompts
+Before touching prompts, I put together a set of real questions with known good answers, and every change gets tested against it. When a user reports a bad answer, that question joins the set. The system gets sharper every week.
 
-Before I write a single line of prompt engineering, I collect 30–50 real questions the system should answer, with the expected answer or source document noted. Then every change — chunking, embedding model, prompt, re-ranker — gets measured against that set. Sometimes it's a spreadsheet and manual scoring, sometimes RAGAS or promptfoo, doesn't matter. What matters is that "it feels better" is not a measurement.
+## Ready for real traffic
 
-The questions people actually ask are never the ones you predicted, so the eval set is a living thing. Every time a user reports a bad answer, that question goes in.
+Production RAG needs more than good retrieval:
 
-## The boring parts that break everything
+- **Fresh data.** Ingestion keeps the index in sync as documents change.
+- **Fast answers.** Responses stream, so nobody stares at a spinner.
+- **Full visibility.** Logs show what was retrieved and why, which makes bad answers easy to fix.
 
-- **Ingestion is a pipeline, not a script.** Documents change. You need incremental updates, deduplication, deletion propagation — otherwise the index slowly fills with stale copies of things.
-- **Latency budget.** Users tolerate about two seconds. Embedding lookup is fast; the LLM call isn't. Streaming the response, running retrieval in parallel with the first tokens, and caching frequent queries is how you stay inside the budget.
-- **Cost visibility.** Log token counts per request from day one. I've seen pipelines where 90% of the cost came from one needlessly enormous system prompt nobody had looked at in months.
-
-## What this looks like in practice
-
-A typical build for an early-stage product: FastAPI or Node service, Postgres with pgvector, OpenAI or Cohere embeddings, a rerank step, streaming responses through to a React front-end, and an eval harness in CI. Nothing exotic — and that's the point. The exotic version is what you migrate to when you have the traffic to justify it, and most products never need to.
-
-If you're building something in this space and want a second pair of hands — or a first pair — email me at [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). You can also read my notes on [vector databases](/ai-engineering/vector-databases), [LLM application development](/ai-engineering/llm-applications), and [AI coding agents in production](/ai-engineering/ai-agents-in-production), or see [the rest of my work](/projects).
+Building a product on top of your own data? Email me at [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). Keep reading: [choosing a vector database](/ai-engineering/vector-databases), [building LLM features that stick](/ai-engineering/llm-applications) and [AI coding agents in production](/ai-engineering/ai-agents-in-production).

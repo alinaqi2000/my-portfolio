@@ -17,7 +17,7 @@ const Footer = () => (
             alinaqi<span className="text-accent">.dev</span>
           </Link>
           <p className="text-ink-faint mt-3 font-mono text-xs">
-            Software &amp; AI Engineer — LLM apps, RAG pipelines, web &amp; mobile platforms.
+            Software Engineer building AI-powered products, intelligent systems, and web & mobile platforms.
           </p>
           <a
             href="mailto:alinaqi2000@gmail.com"

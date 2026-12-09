@@ -1,60 +1,50 @@
 ---
 layout: Post
-title: Shipping LLM Features Users Actually Keep Using
-description: Patterns I keep reusing in LLM-powered product development — structured output, agents with real tools, streaming UX, model routing, and the eval discipline that makes it all survive production.
-date: '2025-11-04'
+title: "Building LLM Features That Stick"
+description: "Lots of AI features impress in a demo and get switched off a few months later. These are the habits I use to build LLM features people rely on."
+date: '2026-12-09'
 tags:
   - LLM
-  - AI
-  - Product Engineering
+  - AI Engineering
+  - AI Agents
 seo:
-  title: LLM Application Development — AI Features for SaaS & Startup Products
-  description: How I design and ship LLM-powered features — structured extraction, classification, agents, copilots — with structured output, streaming UX, model routing and real evals.
+  title: "LLM Application Development"
+  description: "How I design and ship LLM-powered features for startups and SaaS products: structured output, model routing, streaming UX, safe AI agents and real evals."
 attributes:
   - label: Topic
-    value: LLM Product Dev
+    value: LLM product engineering
   - label: Stack
-    value: OpenAI, Anthropic, AI SDK
+    value: OpenAI, Anthropic, Python, TypeScript
   - label: Reading Time
-    value: ~7 minutes
+    value: ~2 minutes
   - label: Contact
     value: alinaqi2000@gmail.com
 ---
 
-There's a version of every LLM feature that wows in the demo and gets quietly turned off three months later. Usually it dies the same way: flaky output format, unpredictable latency, nobody can tell if it's helping or annoying users, and the cost report raises eyebrows in the monthly review.
+Plenty of AI features look great in the demo and get quietly switched off a few months later. The output is flaky, responses feel slow and nobody can tell whether it's helping. The features that last usually follow a handful of simple habits.
 
-The features that survive share a few boring traits. These are the patterns I keep coming back to when I build them.
+## Structured output from day one
 
-## Structured output is non-negotiable
+Free-form text is hard to build on. I use schemas and function calling so the model returns clean, typed data the app can validate, store and display. If something doesn't validate, the app retries or falls back instead of breaking.
 
-If your feature parses the model's response with regex or `split()`, it's already broken — you just haven't hit the input that breaks it yet. Use JSON mode, function calling, or schema-constrained output from the start. Every serious provider supports it now. Then validate the result against the schema in code and treat a validation failure like any other error: retry once, then degrade gracefully.
+## The right model for each step
 
-This one change moves LLM features from "cool demo" to "something you can build a UI on top of." The moment output is typed data, you can render it properly, store it, diff it, test it.
+Not every step needs the biggest model. Small, fast models handle classification, routing and extraction, and the heavyweight model only steps in where it makes a real difference. Responses get faster and the whole system gets easier to debug.
 
-## Small models for small jobs
+## Streaming is part of the UX
 
-Not every step needs the flagship model. Classification, routing, extraction, yes/no decisions — a cheap fast model handles these at a tenth of the cost and a third of the latency. My default architecture for anything non-trivial is a pipeline of small focused calls feeding one expensive call, not one giant prompt that does everything. It's cheaper, faster, easier to debug, and — this part surprises people — usually *more* accurate, because each prompt has one job instead of five.
+People judge AI features by how fast they feel. Streaming responses and showing progress turns a long wait into something that feels responsive.
 
-## Streaming is a UX feature, not a nice-to-have
+## Agents with guardrails
 
-Users judge LLM features on perceived latency, and perceived latency is dominated by time-to-first-token, not total time. Streaming the response, rendering partial structured output as it arrives, and showing honest progress ("reading 3 documents…") makes a 6-second operation feel like a 1-second one. It's also just good manners — a frozen spinner while the model thinks is how features get closed.
+The agents that work in production are focused: a few well-defined tools, clear limits and a human approval step for anything that can't be undone. Every tool call is logged, so tracking down odd behavior takes minutes instead of days.
 
-## Agents: fewer tools, sharper boundaries
+## Plan for the bad day
 
-The agent hype cycle produced a lot of demos where the model has twenty tools and picks the wrong one in interesting ways. What works in production is narrower: a handful of well-described tools, strict input validation, hard limits on iterations, and a human in the loop for anything irreversible. An agent that can read anything but write nothing, then proposes changes for approval, covers most real use cases — and users trust it because they stay in control.
+Providers have outages and requests time out. Every feature I ship has a fallback, whether that's a retry, a simpler path or an honest message to the user. A spinner that never stops isn't a feature.
 
-Also: log every tool call. When an agent does something weird in production — and it will — a trace of the reasoning is the difference between a ten-minute fix and a week of guessing.
+## Measure what users actually do
 
-## The fallback path is part of the feature
+Counting errors is the easy part. I track whether people keep the output, edit it or ask again. Those signals show exactly what to improve and what to cut.
 
-Providers go down. Rate limits hit. Context windows overflow on the one customer with the giant document. Every LLM feature I ship has an answer to "what does the user see when this fails?" Sometimes it's a retry with a smaller model. Sometimes it's keyword search instead of semantic. Sometimes it's an honest "this is taking longer than usual" with a link to do it manually. The worst possible answer is a spinner forever, and that's the default if you don't design for failure on purpose.
-
-## Measure whether it's working, not whether it errors
-
-Error rates are easy. The question that matters is whether users are getting value. I instrument the basics from day one: acceptance rate (did they keep the drafted text?), follow-up rate (did they have to re-ask?), time saved where it's measurable, and thumbs-down feedback with a comment box. Those numbers tell you which prompts to fix and — just as often — which features to kill. Killing a mediocre AI feature is a perfectly good outcome; a bad one costs you more trust than not having it.
-
-## Where I fit in
-
-I build this layer end to end: the API design, the prompt and pipeline work, the streaming front-end, the eval harness, the cost dashboard. Usually in Python/FastAPI or Node on the backend, React up front, and whatever model provider fits the job — OpenAI, Anthropic, or an open model through something like LiteLLM when self-hosting makes sense.
-
-If you've got an AI feature in mind — or one in production that's misbehaving — email me at [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). Also see: [how I build RAG pipelines](/ai-engineering/rag-pipelines), [vector database notes](/ai-engineering/vector-databases), [AI coding agents in production](/ai-engineering/ai-agents-in-production), and [my AI engineering overview](/ai-engineering).
+Have an AI feature in mind, or one that misbehaves in production? Email me at [alinaqi2000@gmail.com](mailto:alinaqi2000@gmail.com). Keep reading: [RAG pipelines that hold up](/ai-engineering/rag-pipelines), [choosing a vector database](/ai-engineering/vector-databases) and [AI coding agents in production](/ai-engineering/ai-agents-in-production).

@@ -16,7 +16,9 @@ images:
 
 ##### <span>01.</span> About me
 
-I've been writing software professionally for eight years — mostly web platforms and mobile apps, the kind of work where you own everything from the database schema to the pixel. A few years back I started building on top of LLMs, and it stuck. These days a lot of my work is AI engineering: RAG pipelines, vector search, agents, the tooling around them. I also work daily with AI coding agents — Claude Code, Cursor, Codex, Devin — and run them against production-grade platforms, which changed how fast I can ship more than anything else in my career. I wrote about how I approach all of this on my [AI engineering](/ai-engineering) page if you're curious.
+I've spent 8+ years building software, from web platforms and mobile apps to complex backend systems. Over time, my work naturally moved into AI engineering, building with LLMs, RAG pipelines, vector search, and AI agents. I also work extensively with AI coding tools like Claude Code, Cursor, Codex, and Devin to build and ship better software, faster.
+
+I share more about my approach and experience on my [AI engineering](/ai-engineering) page.
 
 ##### <span>02.</span> Availability
 

@@ -40,7 +40,7 @@
     @apply text-base font-semibold md:text-lg;
   }
   p {
-    @apply text-base leading-relaxed md:text-lg;
+    @apply text-gray-300 leading-relaxed md:text-lg;
   }
   small,
   small * {
@@ -514,4 +514,8 @@ html.has-pin-deck footer {
   .marquee-track {
     animation: none;
   }
+}
+
+a.bg-accent\/90 p {
+    @apply !text-purple-900;
 }
